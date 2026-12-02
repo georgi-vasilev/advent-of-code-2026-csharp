@@ -1,4 +1,6 @@
 ﻿string template = "day{0}_input";
+#region Day1 
+#region Part1
 string day1 = string.Format(template, 1);
 int result = File.ReadAllLines(day1)
     .Select(int.Parse)
@@ -7,7 +9,21 @@ int result = File.ReadAllLines(day1)
     .Take(3)
     .Select(x => x.Key)
     .Aggregate((a, b) => a * b);
+Console.WriteLine($"Day 1 - Part 1: {result}");
+#endregion
 
+#region Part 2
+result = File.ReadAllLines(day1)
+    .Select(int.Parse)
+    .GroupBy(x => x)
+    .OrderBy(x => x.Count())
+    .Take(3)
+    .Select(x => x.Key)
+    .Aggregate((a, b) => a * b);
+Console.WriteLine($"Day 1 - Part 2: {result}");
+#endregion
+
+#region Part 1 &  Part 2 using Heap
 var frequencies = File.ReadAllLines(day1)
     .Select(int.Parse)
     .GroupBy(x => x)
@@ -15,6 +31,7 @@ var frequencies = File.ReadAllLines(day1)
     .ToList();
 
 var pq = new PriorityQueue<int, int>();
+var leastFrequent = new PriorityQueue<int, int>();
 foreach (var (Number, Count) in frequencies)
 {
     pq.Enqueue(Number, Count);
@@ -23,6 +40,12 @@ foreach (var (Number, Count) in frequencies)
     {
         pq.Dequeue();
     }
+
+    leastFrequent.Enqueue(Number, -Count); // Use negative count for least frequent
+    if (leastFrequent.Count > 3)
+    {
+        leastFrequent.Dequeue();
+    }
 }
 
 int product = 1;
@@ -30,9 +53,18 @@ while (pq.TryDequeue(out int number, out _))
 {
     product *= number;
 }
+Console.WriteLine($"Day 1 - Part 2 (Heap solution): {product}");
 
-Console.WriteLine(product);
+product = 1;
+while (leastFrequent.TryDequeue(out int number, out _))
+{
+    product *= number;
+}
+Console.WriteLine($"Day 1 - Part 2 (Heap solution): {product}");
+#endregion
+#endregion
 
+#region Day2 Part1
 string day2 = string.Format(template, 2);
 string pattern = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv";
 string input = File.ReadAllText(day2).Trim(); //obbvb
@@ -54,4 +86,5 @@ while (i < input.Length)
     j++;
    
 }
-Console.WriteLine(distance);
+Console.WriteLine($"Day 2 - Part 1: {distance}");
+#endregion
