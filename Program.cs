@@ -66,7 +66,7 @@ Console.WriteLine($"Day 1 - Part 2 (Heap solution): {product}");
 
 #region Day2 Part1
 string day2 = string.Format(template, 2);
-string pattern = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv";
+string pattern = "roygbv";
 string input = File.ReadAllText(day2).Trim(); //obbvb
 
 int distance = 0;
@@ -89,8 +89,7 @@ while (i < input.Length)
 Console.WriteLine($"Day 2 - Part 1: {distance}");
 
 #region Day2 Part2
-string shortPattern = "rvbgyo";
-int back = Enumerable.Range(0, 6).LastOrDefault(k => input.Contains(shortPattern[k]));
+int back = Enumerable.Range(0, 6).LastOrDefault(k => input.Contains(pattern[k]));
 Console.WriteLine($"Day 2 - Part 2: {6 * input.Length - back}");
 #endregion
 #endregion
