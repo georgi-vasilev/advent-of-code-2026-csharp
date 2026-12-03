@@ -87,4 +87,10 @@ while (i < input.Length)
    
 }
 Console.WriteLine($"Day 2 - Part 1: {distance}");
+
+#region Day2 Part2
+string shortPattern = "rvbgyo";
+int back = Enumerable.Range(0, 6).LastOrDefault(k => input.Contains(shortPattern[k]));
+Console.WriteLine($"Day 2 - Part 2: {6 * input.Length - back}");
+#endregion
 #endregion
